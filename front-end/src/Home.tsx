@@ -15,8 +15,7 @@ function Home() {
     const [data, setData] = useState<Student[]>([])
 
     useEffect(() => {
-        axios
-        .get<Student[]>("http://localhost:8800/")
+        axios.get<Student[]>("http://localhost:8800/")
         .then((res) => setData(res.data))
         .catch((err) => console.error(err))
     }, []);

@@ -1,12 +1,12 @@
 import express from 'express';
-import mysql from 'mysql2';
+import mysql2 from 'mysql2';
 import cors from 'cors';
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const db = mysql.createConnection({
+const db = mysql2.createConnection({
     host: 'localhost',
     user: 'root',
     password: '',
@@ -29,6 +29,17 @@ app.get('/', (req, res) => {
             return res.status(500).json({ error: 'Database error' });
         }
         res.json(results);
+    });
+});
+
+app.post('/student', (req, res) => {
+    const sql = "INSERT INTO student (name, course, email, phone) VALUES (?, ?, ?, ?)";
+    const values = [req.body.name, req.body.course, req.body.email, req.body.phone];
+    db.query(sql, values, (err, result) => {
+        if(err) {
+            return res.status(500).json({ error: "Error in the server." });
+        }
+        return res.json({ message: "Student added successfully" });
     });
 });
 
