@@ -49,7 +49,7 @@ function Home() {
                                 <td>{student.email}</td>
                                 <td>{student.phone}</td>
                                 <td>
-                                    <button>Read</button>
+                                    <Link to={`read/${student.id}`}>Read</Link>
                                     <button>Update</button>
                                     <button>Delete</button>
                                 </td>
