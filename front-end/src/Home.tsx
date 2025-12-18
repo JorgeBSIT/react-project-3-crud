@@ -11,7 +11,6 @@ interface Student {
 }
 
 function Home() {
-    // const [data, setData] = useState([]);
     const [data, setData] = useState<Student[]>([])
 
     useEffect(() => {
@@ -50,7 +49,7 @@ function Home() {
                                 <td>{student.phone}</td>
                                 <td>
                                     <Link to={`read/${student.id}`}>Read</Link>
-                                    <button>Update</button>
+                                    <Link to={`Update/${student.id}`}>Update</Link>
                                     <button>Delete</button>
                                 </td>
                             </tr>

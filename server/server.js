@@ -58,6 +58,32 @@ app.get('/read/:id', (req, res) => {
     });
 });
 
+app.put('/update/:id', (req, res) => {
+    const sql =
+        "UPDATE student SET name = ?, course = ?, email = ?, phone = ? WHERE id = ?";
+
+    const values = [
+        req.body.name,
+        req.body.course,
+        req.body.email,
+        req.body.phone,
+        req.params.id
+    ];
+
+    db.query(sql, values, (err, result) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ error: "Error in the server." });
+        }
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({ error: "Student not found" });
+        }
+
+        return res.json({ message: "Student updated successfully" });
+    });
+});
+
 app.listen(8800, () => {
     console.log('Server is running on port 8800');
 });
